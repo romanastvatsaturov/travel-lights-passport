@@ -1,0 +1,37 @@
+<meta charset="UTF-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#080910;color:white;font:600 19px system-ui}main{width:1344px;margin:0 auto;display:grid;grid-template-columns:repeat(4,327px);gap:12px;padding:20px 0}
+article{overflow:hidden;position:relative;width:327px;height:829px;border-radius:26px}
+iframe{position:absolute;width:327px;height:829px;border:0}
+h2{font-size:22px;margin:0 0 12px 12px;font-weight:600;letter-spacing:-.4px}b{color:#c4a4ff;margin-right:13px}pre{position:absolute;top:0;white-space:pre-wrap}
+</style><main></main><script>
+let board=location.search,tests=[],n=0,dims=[],same=0,changed=0
+async function go(){
+for(let [i,w] of (board?[327,327,327,327]:[320,375,393,430]).entries()){
+let f=document.createElement('iframe'),a=document.createElement('article'),q=document.createElement('section')
+q.innerHTML='<h2><b>'+['0','А','Б','В'][i]+'</b>'+['Сейчас','Два блока','Палитра','Сетка'][i]+'</h2>'
+f.style.width=w+'px';f.style.height=(board?829:[568,667,852,932][i])+'px';f.src='pins.html';a.append(f);q.append(a);document.querySelector('main').append(q);await new Promise(r=>f.onload=r)
+let d=f.contentDocument,get=s=>d.querySelector(s),click=(s,k=0)=>d.querySelectorAll(s)[k].click();await d.fonts.ready
+
+
+
+if(board){click('#quick button',i);continue}
+
+for(let k=0;k<4;k++){
+click('#quick button',k)
+for(let z=0;z<4;z++){
+click('[data-k=shape]',z)
+for(let j=0;j<3;j++){
+click('[data-k=size]',j)
+for(let u=0;u<2;u++){
+click('[data-k=group]')
+if(get('#page').scrollWidth>get('#page').clientWidth+1||!get('canvas')||get('[data-k=shape][aria-pressed=true]').value!=z||get('[data-k=size][aria-pressed=true]').value!=j)tests.push([i,k,z,j]);n++
+}
+}
+}
+for(let c=0;c<16;c++){if(get('[data-k=color]'))click('[data-k=color]');click('[data-k=pin]',c);if(!get('[data-k=shape]'))tests.push('color');n++}
+click('[data-k=reset]');click('#t2');if(!get('.panel2'))tests.push('routes');click('#t3')
+}
+a.remove()
+}
+if(!board)document.body.innerText=JSON.stringify([n,tests])
+}go()</script>
