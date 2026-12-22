@@ -1,0 +1,48 @@
+<meta charset="UTF-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#080910;color:white;font:600 19px system-ui}main{width:1344px;margin:0 auto;display:grid;grid-template-columns:repeat(4,327px);gap:12px;padding:20px 0}
+article{overflow:hidden;position:relative;width:327px;height:829px;border-radius:26px}
+iframe{position:absolute;width:327px;height:829px;border:0}
+h2{font-size:22px;margin:0 0 12px 12px;font-weight:600;letter-spacing:-.4px}b{color:#c4a4ff;margin-right:13px}pre{position:absolute;top:0;white-space:pre-wrap}
+</style><main></main><script>
+let board=location.search,tests=[],n=0,dims=[],same=0,changed=0
+async function go(){
+for(let [i,w] of (board?[327,327,327,327]:[320,375,393,430]).entries()){
+let f=document.createElement('iframe'),a=document.createElement('article'),q=document.createElement('section')
+q.innerHTML='<h2><b>'+i+'</b>'+['Исходная','Тонкая','Компактная','С наклоном'][i]+'</h2>'
+f.style.width=w+'px';f.style.height=(board?829:[568,667,852,932][i])+'px';f.src='needle.html';a.append(f);q.append(a);document.querySelector('main').append(q);await new Promise(r=>f.onload=r)
+let d=f.contentDocument,get=s=>d.querySelector(s),click=(s,k=0)=>d.querySelectorAll(s)[k].click();await d.fonts.ready
+
+
+
+
+if(board){click('#quick button',i);continue}
+for(let k=0;k<4;k++){
+click('#quick button',k)
+let shapes=[0,1,2,3]
+if(d.querySelectorAll('[data-k=shape]').length!==shapes.length)tests.push('length')
+for(let z of shapes){
+click('[data-k=shape][value="'+z+'"]')
+for(let skin=0;skin<2;skin++){
+click('#fills button',skin)
+for(let j=0;j<3;j++){
+click('[data-k=size]',j)
+for(let u=0;u<2;u++){
+click('[data-k=group]')
+if(get('#page').scrollWidth>get('#page').clientWidth+1||!get('canvas')||get('[data-k=shape][aria-pressed=true]').value!=z||get('[data-k=size][aria-pressed=true]').value!=j||get('[data-k=group]').getAttribute('aria-checked')!==String(!!u)||get('#orb').innerHTML.includes('undefined'))tests.push([i,k,z,j]);n++
+}
+}
+}
+}
+click('[data-k=shape]',0);click('[data-k=color]');click('[data-k=pin]',3);click('[data-k=reset]');click('#t2');if(!get('.panel2'))tests.push('routes');click('#t3')
+}
+if(i===0){
+click('#mixEdit');await new Promise(r=>{let t=setInterval(()=>{if(get('#flagsList img')){clearInterval(t);r()}},50)})
+const imgs=[...d.querySelectorAll('#flagsList img')];await Promise.all(imgs.map(el=>el.decode().catch(()=>tests.push('decode'))))
+for(const el of imgs){if(el.naturalWidth!==96||el.naturalHeight!==96)tests.push('size')}
+dims.push(imgs.length)
+click('[data-k=country]');if(!get('[data-k=shape][value="3"][aria-pressed=true]'))tests.push('flag')
+}
+a.remove()
+}
+if(!board)document.body.innerText=JSON.stringify([n,dims,tests.length,tests.slice(0,3)])
+}go()</script>
