@@ -1,0 +1,20 @@
+World (v236, глобус из прототипа pO): источники рельефа, высот и огней (перенесены из World-Orbit-V51)
+
+1) Высоты суши и дна (img/hl6.webp, каналы R и G; снег на вершинах, «выпуклость» материков, хребты дна) — с рельефа 2c (В8):
+   NOAA National Centers for Environmental Information. ETOPO 2022 15 Arc-Second Global Relief Model (30″ surface), 2022.
+   doi:10.25921/fd45-gt74. Public domain (U.S. Government work).
+   Переупаковано: 43200×21600 → 8192×4096 (усреднение) → 4096×2048, кодировка V51 (128 — уровень моря); отмывка посчитана
+   на сетке 8192 (tools/relief/gen_hl6.py). С v346 приложение грузит img/hl6-2048.webp — тот же hl6, уменьшенный до 2048×1024
+   (R и G — PIL LANCZOS, B (огни) — среднее 2×2 с округлением; WebP без потерь); hl6.webp оставлен как исходник (tools/relief/recolor_fv.py, ?hl=4096). До v27x (hl2…hl5) — ETOPO1 Global Relief Model, Ice Surface, Amante & Eakins (2009),
+   doi:10.7289/V5C8276M, через мозаику height22 (Codex).
+
+2) Подробный рельеф мест (img/pk/alps.webp, himalaya.webp, andes.webp — 1,28° × 1,28°, ≈125 м)
+   Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018
+   provided under COPERNICUS by the European Union and ESA; all rights reserved.
+   https://registry.opendata.aws/copernicus-dem/  (через V51 engine/peaks, слой 3″; отмывка и снег — иллюстративные)
+
+3) Огни городов (канал B img/hl6.webp и img/hl6-2048.webp; показ включён с v248, js/fields.js LIGHTS = true, ?lights=0 — выключить).
+   Источник — engine/lights16.webp из материалов Codex (V52), 4096×2048; по виду и имени — NASA Black Marble 2016 (общественное
+   достояние); подтверждение источника у Codex — открыто (DESIGN.md, v246–v249). Запечены с местным контрастом (v247), в родном
+   разрешении 4096 (v249). С v346 в img/hl6-2048.webp огни — среднее 2×2 огней hl6.webp (= мип-уровень 1 прежней текстуры 4096);
+   вблизи (k ≳ 1,2) недостающий уровень 4096 восполняет усиление LTG в шейдере (js/fields.js).
