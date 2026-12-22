@@ -2,14 +2,14 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a10"><meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Паспорт путешественника · Travel Lights</title><link rel="stylesheet" href="style.css">
-<script defer src="draw.js"></script><script defer src="app.js"></script></head>
+<title>Паспорт путешественника · Travel Lights</title><link rel="stylesheet" href="export.css">
+<script defer src="draw.js"></script><script defer src="passport90.js"></script></head>
 <body><main>
 <header><strong><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Travel Lights</strong><span id="mode">Пример</span></header>
-<section><canvas id="card" width="1000" height="1393" role="img"></canvas><div id="wait">Готовлю паспорт…</div></section>
-<div class="line"><label for="view">Дом</label><select id="view" disabled><option value="own">Из копии</option><option value="dc">Вашингтон</option><option value="sp">Сан-Паулу</option><option value="bj">Пекин</option><option value="none">Без дома</option></select></div>
+<section><canvas id="output" width="1112" height="1505" role="img"></canvas><div id="wait">Готовлю паспорт…</div></section>
+<div id="size"></div><div class="line"><label for="view">Дом</label><select id="view" disabled><option value="own">Из копии</option><option value="dc">Вашингтон</option><option value="sp">Сан-Паулу</option><option value="bj">Пекин</option><option value="none">Без дома</option></select></div>
 <div class="buttons"><button id="open">Выбрать JSON</button><input id="input" type="file" accept=".json,application/json" hidden><button id="share" disabled><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4a1 1 0 0 0-1 1v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a1 1 0 0 0-1-1h-2"/></svg>Поделиться</button></div>
 <p role="status" id="status">Выберите резервную копию Travel Lights. Файл останется на устройстве.</p>
-<footer><a id="save" hidden download="Travel-Lights.png">Сохранить PNG</a><button id="reset" hidden>Убрать данные</button></footer>
-<details><summary>О паспорте и проверке</summary><p id="timing"></p><p>Дом можно временно сменить для проверки. Страны, города и континенты считаются без планов и транзитов. Дуги показывают направление от дома к одному посещённому городу каждой видимой страны. Если город не указан, используем столицу. Без дома остаются точки.</p><p>Чтобы поделиться, выберите Telegram в меню iOS. Получателю будет видна карточка, включая аватар и расположение дома. Для исходного качества отправьте сохранённый PNG как файл.</p><p>Копия читается только на этой странице. После перезагрузки выберите её заново. Рельеф NOAA ETOPO, границы Natural Earth, флаги flag-icons, шрифт Manrope.</p></details>
+<footer><a id="save" hidden download="Travel-Lights.png">Сохранить оригинал PNG</a><button id="reset" hidden>Убрать данные</button></footer>
+<details><summary>О паспорте и проверке</summary><p id="timing"></p><p>Дом можно временно сменить для проверки. Страны, города и континенты считаются без планов и транзитов. Дуги показывают направление от дома к одному посещённому городу каждой видимой страны. Если город не указан, используем столицу. Без дома остаются точки.</p><p>Паспорт занимает 90% ширины изображения. Поля и углы непрозрачные. В меню iOS выберите приложение. Оно может сжать изображение. Получателю будет видна карточка, включая аватар и расположение дома. Для исходного качества отправьте сохранённый PNG как файл.</p><p>Копия читается только на этой странице. После перезагрузки выберите её заново. Рельеф NOAA ETOPO, границы Natural Earth, флаги flag-icons, шрифт Manrope.</p></details>
 </main></body></html>
