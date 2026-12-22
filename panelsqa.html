@@ -1,0 +1,31 @@
+<meta charset="UTF-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#080910;color:white;font:600 19px system-ui}main{width:1281px;margin:0 auto;display:grid;grid-template-columns:repeat(3,415px);gap:18px;padding:20px 0}
+article{overflow:hidden;position:relative;width:415px;height:829px;border-radius:26px}
+iframe{position:absolute;width:415px;height:829px;border:0}
+h2{font-size:22px;margin:0 0 12px 12px;font-weight:600;letter-spacing:-.4px}b{color:#c4a4ff;margin-right:13px}pre{position:absolute;top:0;white-space:pre-wrap}
+</style><main></main><script>
+let board=location.search,tests=[],n=0,dims=[],same=0,changed=0
+async function go(){
+for(let [i,w] of (board?[415,415,415]:[320,375,393,430]).entries()){
+let f=document.createElement('iframe'),a=document.createElement('article'),q=document.createElement('section')
+q.innerHTML='<h2><b>'+['А','Б','В'][i]+'</b>'+['Под стилями','Над стилями','Отдельная плитка'][i]+'</h2>'
+f.style.width=w+'px';f.style.height=(board?829:[568,667,852,932][i])+'px';f.src='panels.html';a.append(f);q.append(a);document.querySelector('main').append(q);await new Promise(r=>f.onload=r)
+let d=f.contentDocument,get=s=>d.querySelector(s),click=(s,k=0)=>d.querySelectorAll(s)[k].click();await d.fonts.ready
+
+
+
+if(board){click('#quick button',i);continue}
+for(let z=0;z<4;z++){
+click('[data-k=style]',z)
+for(let k=0;k<3;k++){
+click('#quick button',k)
+let grad=get('[data-k=gradient]').getAttribute('aria-checked')
+click('[data-k=gradient]')
+if(get('[data-k=gradient]').getAttribute('aria-checked')===grad||get('#page').scrollWidth>get('#page').clientWidth+1||!get('canvas')||get('.color')||get('.grad').getBoundingClientRect().bottom>get('#page').getBoundingClientRect().bottom+1)tests.push([i,k,z])
+click('[data-k=route]');if(get('.grad'))tests.push('hidden');click('[data-k=route]');n++
+}
+}
+a.remove()
+}
+if(!board)document.body.innerText=JSON.stringify([n,tests])
+}go()</script>
